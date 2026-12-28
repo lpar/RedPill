@@ -2,6 +2,8 @@
 // A 3D OpenGL "Matrix" screensaver for Mac OS X
 // Copyright (C) 2002, 2003 mathew <meta@pobox.com>
 //
+// Converted to Swift and updated for current versions of macOS, December 2026.
+//
 // Red Pill is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation; either version 3 of the License, or
@@ -17,16 +19,19 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 // or visit <URL:http://www.fsf.org/>
 
-// This class simply passes drawRect messages up to its parent,
+import AppKit
+
+// This class simply passes draw messages up to its parent,
 // which is the main class defining the screensaver.
 // That way, you can put all the drawing code together, in the
 // screensaver class, where it has ready access to the screensaver
 // object's data, preferences, and so on.
-
-#import <AppKit/AppKit.h>
-#import <OpenGL/gl.h>
-
-@interface MatrixOpenGLView : NSOpenGLView {
+// Marked deprecated only so that its OpenGL calls don't each raise a warning.
+// OpenGL is deprecated but still works.
+@available(macOS, deprecated: 10.14)
+@objc(MatrixOpenGLView)
+final class MatrixOpenGLView: NSOpenGLView {
+   override func draw(_ dirtyRect: NSRect) {
+      (superview as? MatrixView)?.drawGL()
+   }
 }
-
-@end
